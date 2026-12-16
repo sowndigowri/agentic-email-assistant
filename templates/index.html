@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Agentic Email Assistant</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+
+<body>
+
+    <!-- ============================= -->
+    <!-- HEADER -->
+    <!-- ============================= -->
+
+    <header>
+
+        <h1>
+            Agentic Email Assistant
+        </h1>
+
+        <p>
+            WhatsApp-controlled email monitoring and replies
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <!-- ============================= -->
+        <!-- APPLICATION STATUS -->
+        <!-- ============================= -->
+
+        <section class="status-card">
+
+            <div>
+
+                <span class="status-dot"></span>
+
+                <strong>
+                    Application is running
+                </strong>
+
+            </div>
+
+
+            <p>
+                Gmail, Gemini, Twilio and MySQL services
+                are connected.
+            </p>
+
+
+            <small id="dashboard-status">
+                Loading dashboard data...
+            </small>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- DASHBOARD KPI CARDS -->
+        <!-- ============================= -->
+
+        <section class="card-container">
+
+
+            <!-- ALL IMPORTANT EMAILS -->
+
+            <article
+                class="card dashboard-filter active"
+                data-filter="all"
+                title="Click to view all important emails"
+            >
+
+                <h2 id="important-emails-count">
+                    0
+                </h2>
+
+                <p>
+                    Important emails
+                </p>
+
+            </article>
+
+
+
+            <!-- PENDING APPROVAL -->
+
+            <article
+                class="card dashboard-filter"
+                data-filter="pending"
+                title="Click to view emails waiting for approval"
+            >
+
+                <h2 id="pending-approval-count">
+                    0
+                </h2>
+
+                <p>
+                    Pending approval
+                </p>
+
+            </article>
+
+
+
+            <!-- APPROVED REPLIES -->
+
+            <article
+                class="card dashboard-filter"
+                data-filter="approved"
+                title="Click to view approved replies"
+            >
+
+                <h2 id="approved-replies-count">
+                    0
+                </h2>
+
+                <p>
+                    Approved replies
+                </p>
+
+            </article>
+
+
+
+            <!-- REJECTED REPLIES -->
+
+            <article
+                class="card dashboard-filter"
+                data-filter="rejected"
+                title="Click to view rejected replies"
+            >
+
+                <h2 id="rejected-replies-count">
+                    0
+                </h2>
+
+                <p>
+                    Rejected replies
+                </p>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- EMAIL TABLE -->
+        <!-- ============================= -->
+
+        <section class="information">
+
+
+            <!-- TABLE HEADING -->
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2 id="email-section-title">
+                        Important Emails
+                    </h2>
+
+                    <p id="email-section-description">
+                        All important emails detected by the
+                        monitoring agents
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="refresh-dashboard"
+                    type="button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+
+            <!-- EMAIL TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                ID
+                            </th>
+
+                            <th>
+                                Sender
+                            </th>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Summary
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Received
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="recent-emails-body">
+
+                        <tr>
+
+                            <td colspan="6">
+                                Loading emails...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- PAGINATION -->
+            <!-- ============================= -->
+
+            <div class="pagination-container">
+
+
+                <!-- PAGINATION INFORMATION -->
+
+                <p id="pagination-info">
+                    Showing 0 emails
+                </p>
+
+
+
+                <!-- PAGINATION BUTTONS -->
+
+                <div class="pagination-controls">
+
+
+                    <!-- PREVIOUS -->
+
+                    <button
+                        id="previous-page"
+                        type="button"
+                    >
+                        Previous
+                    </button>
+
+
+
+                    <!-- PAGE NUMBERS -->
+
+                    <span id="page-numbers">
+                    </span>
+
+
+
+                    <!-- NEXT -->
+
+                    <button
+                        id="next-page"
+                        type="button"
+                    >
+                        Next
+                    </button>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- WHATSAPP APPROVAL COMMANDS -->
+        <!-- ============================= -->
+
+        <section class="information">
+
+            <h2>
+                WhatsApp Approval Commands
+            </h2>
+
+
+            <p>
+                Send one of these commands to the Twilio
+                WhatsApp chat.
+            </p>
+
+
+            <ul>
+
+
+                <li>
+
+                    <code>
+                        APPROVE &lt;ID&gt;
+                    </code>
+
+                    — send the stored draft reply
+
+                </li>
+
+
+
+                <li>
+
+                    <code>
+                        REJECT &lt;ID&gt;
+                    </code>
+
+                    — reject the draft reply
+
+                </li>
+
+
+
+                <li>
+
+                    <code>
+                        EDIT &lt;ID&gt; New reply
+                    </code>
+
+                    — update the draft without sending it
+
+                </li>
+
+
+            </ul>
+
+
+            <p>
+
+                Example:
+
+                <code>
+                    APPROVE 12
+                </code>
+
+            </p>
+
+        </section>
+
+
+
+        <!-- ============================= -->
+        <!-- FOOTER -->
+        <!-- ============================= -->
+
+        <footer>
+
+            <p>
+
+                Last updated:
+
+                <span id="last-updated">
+                    Not updated
+                </span>
+
+            </p>
+
+        </footer>
+
+
+    </main>
+
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ============================= -->
+
+    <script
+        src="{{ url_for('static', filename='js/app.js') }}"
+    ></script>
+
+
+</body>
+
+</html>

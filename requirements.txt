@@ -1,0 +1,17 @@
+Flask
+python-dotenv
+twilio
+langgraph
+langchain
+langchain-google-genai
+google-api-python-client
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+APScheduler
+mysql-connector-python
+spacy
+typing-extensions
+ngrok
+google-genai
+pydantic
